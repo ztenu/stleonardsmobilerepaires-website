@@ -1,0 +1,47 @@
+---
+import { site, services } from '../data/site';
+import Icon from './Icon.astro';
+const links = [
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Repair blog' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+  <div class="container-x flex h-16 items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-brand text-white"><Icon name="rss" class="size-5" /></span>
+      {site.name}
+    </a>
+
+    <nav class="hidden items-center gap-7 font-medium md:flex" aria-label="Main">
+      <a href="/" class="hover:text-brand">Home</a>
+      <a href={links[0].href} class="hover:text-brand">{links[0].label}</a>
+      <div class="group relative">
+        <a href="/services/" class="hover:text-brand">Services</a>
+        <ul class="absolute left-0 top-full hidden w-60 rounded-lg border border-line bg-white p-2 shadow-lg group-focus-within:block group-hover:block">
+          {services.map((s) => (
+            <li><a href={`/services/${s.slug}/`} class="block rounded-md px-3 py-2 hover:bg-tint hover:text-brand">{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+      <a href={links[1].href} class="hover:text-brand">{links[1].label}</a>
+      <a href={links[2].href} class="hover:text-brand">{links[2].label}</a>
+      <a href={`tel:${site.phoneIntl}`} class="btn btn-primary py-2!"><Icon name="call" class="size-4" />{site.phone}</a>
+    </nav>
+
+    <details class="relative md:hidden">
+      <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-lg border border-line" aria-label="Menu"><Icon name="menu" /></summary>
+      <div class="absolute right-0 top-full mt-2 w-64 rounded-lg border border-line bg-white p-2 shadow-lg">
+        <a href="/" class="block rounded-md px-3 py-2 hover:bg-tint">Home</a>
+        <a href="/about/" class="block rounded-md px-3 py-2 hover:bg-tint">About</a>
+        {services.map((s) => (
+          <a href={`/services/${s.slug}/`} class="block rounded-md px-3 py-2 pl-6 text-muted hover:bg-tint">{s.title}</a>
+        ))}
+        <a href="/blog/" class="block rounded-md px-3 py-2 hover:bg-tint">Repair blog</a>
+        <a href="/contact/" class="block rounded-md px-3 py-2 hover:bg-tint">Contact</a>
+        <a href={`tel:${site.phoneIntl}`} class="btn btn-primary mt-2 w-full">Call {site.phone}</a>
+      </div>
+    </details>
+  </div>
+</header>

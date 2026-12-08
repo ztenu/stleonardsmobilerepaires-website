@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Repair blog" description="Repair tips and device advice from St Leonards Mobile Repairs.">
+  <section class="section"><div class="container-x max-w-3xl">
+    <h1 class="text-4xl font-extrabold tracking-tight">Repair blog</h1>
+    {posts.length === 0 && <p class="mt-6 text-muted">New articles are coming soon.</p>}
+    <ul class="mt-8 divide-y divide-line">
+      {posts.map((p) => (
+        <li class="py-6">
+          <a href={`/blog/${p.id}/`} class="text-xl font-bold hover:text-brand">{p.data.title}</a>
+          <p class="mt-1 text-sm text-muted">{p.data.date.toLocaleDateString('en-AU', { dateStyle: 'long' })}</p>
+          <p class="mt-2 text-muted">{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import { reasons } from '../data/site';
+import Icon from '../components/Icon.astro';
+---
+<Base title="About us" description="St Leonards Mobile Repairs is a local repair store on the Pacific Highway fixing mobile phones, tablets, laptops and smart watches.">
+  <section class="section">
+    <div class="container-x max-w-3xl">
+      <h1 class="text-4xl font-extrabold tracking-tight">About St Leonards Mobile Repairs</h1>
+      <div class="prose prose-lg mt-6 max-w-none">
+        <p>We’re a local repair store at LG02/558 Pacific Highway, St Leonards. We fix mobile phones, tablets, laptops and smart watches, and we’re happy to give you an honest opinion on whether a repair is worth it.</p>
+        <p>{/* TODO: replace with the store’s real story: how long it has operated, the team, and what customers can expect. */}Tell us what’s wrong, and we’ll explain the options in plain language before any work starts.</p>
+      </div>
+      <ul class="mt-10 space-y-6">
+        {reasons.map((r) => (
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-tint text-brand"><Icon name={r.icon} /></span>
+            <div><h2 class="font-bold">{r.title}</h2><p class="text-muted">{r.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section bg-tint"><div class="container-x"><h2 class="mb-8 text-3xl font-bold">Visit the store</h2><Visit /></div></section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { hours, fmtTime } from '../data/site';
+const { dark = false } = Astro.props as { dark?: boolean };
+---
+<dl class={`divide-y ${dark ? 'divide-white/15' : 'divide-line'}`}>
+  {hours.map((h) => (
+    <div class="flex justify-between gap-4 py-2">
+      <dt class="font-medium">{h.day}</dt>
+      <dd class={dark ? 'text-white/85' : 'text-muted'}>{fmtTime(h.open)} to {fmtTime(h.close)}</dd>
+    </div>
+  ))}
+</dl>

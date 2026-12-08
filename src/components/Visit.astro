@@ -1,0 +1,17 @@
+---
+import { site, fullAddress, mapEmbedUrl, mapLinkUrl } from '../data/site';
+import Hours from './Hours.astro';
+import Icon from './Icon.astro';
+---
+<div class="grid gap-8 lg:grid-cols-2">
+  <div>
+    <div class="space-y-4">
+      <p class="flex gap-3"><Icon name="pin" class="mt-0.5 size-6 shrink-0 text-brand" /><a href={mapLinkUrl} target="_blank" rel="noopener" class="hover:text-brand">{fullAddress}</a></p>
+      <p class="flex gap-3"><Icon name="call" class="mt-0.5 size-6 shrink-0 text-brand" /><a href={`tel:${site.phoneIntl}`} class="hover:text-brand">{site.phone}</a></p>
+    </div>
+    <h3 class="mb-2 mt-8 flex items-center gap-2 text-lg font-bold"><Icon name="clock" class="size-5 text-brand" />Opening hours</h3>
+    <Hours />
+    <p class="mt-3 text-sm text-muted">Hours may vary on public holidays. Call to check.</p>
+  </div>
+  <iframe title={`Map showing ${site.name}`} src={mapEmbedUrl} class="h-80 w-full rounded-xl border border-line lg:h-full lg:min-h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>

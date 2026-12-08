@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { services, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: 'St Leonards, Sydney NSW',
+  description: service.short,
+};
+---
+<Base title={`${service.title} in St Leonards`} description={`${service.short} Visit ${site.name} at ${site.address.street}, St Leonards.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="section">
+    <div class="container-x max-w-3xl">
+      <nav class="mb-4 text-sm text-muted" aria-label="Breadcrumb"><a href="/services/" class="hover:text-brand">Services</a> / {service.title}</nav>
+      <h1 class="text-4xl font-extrabold tracking-tight">{service.title} in St Leonards</h1>
+      <p class="mt-5 text-lg text-muted">{service.intro}</p>
+      <h2 class="mt-10 text-2xl font-bold">Common repairs</h2>
+      <ul class="mt-4 space-y-3">
+        {service.repairs.map((r) => (
+          <li class="flex gap-3"><Icon name="check" class="mt-0.5 size-6 shrink-0 text-brand" />{r}</li>
+        ))}
+      </ul>
+      <p class="mt-6 text-muted">Don’t see your problem listed? Ask us. We can usually tell you what’s possible once we see the device.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={`tel:${site.phoneIntl}`} class="btn btn-primary"><Icon name="call" class="size-5" />Call {site.phone}</a>
+        <a href="/contact/" class="btn border-2 border-brand text-brand hover:bg-tint">Send a message</a>
+      </div>
+    </div>
+  </section>
+</Base>

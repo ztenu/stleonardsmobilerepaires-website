@@ -1,0 +1,15 @@
+---
+import { services } from '../data/site';
+import Icon from './Icon.astro';
+---
+<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  {services.map((s) => (
+    <li>
+      <a href={`/services/${s.slug}/`} class="flex h-full flex-col rounded-xl border border-line bg-white p-6 transition-colors hover:border-brand">
+        <span class="grid size-12 place-items-center rounded-lg bg-tint text-brand"><Icon name={s.icon} class="size-7" /></span>
+        <h3 class="mt-4 text-lg font-bold">{s.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{s.short}</p>
+      </a>
+    </li>
+  ))}
+</ul>

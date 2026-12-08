@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact us" description="Contact St Leonards Mobile Repairs: call 0493 594 288, send a message, or visit us at LG02/558 Pacific Hwy, St Leonards NSW 2065.">
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-2">
+      <div>
+        <h1 class="text-4xl font-extrabold tracking-tight">Contact us</h1>
+        <p class="mt-3 text-muted">Call, drop in, or send us a message about your device.</p>
+        <form action="https://api.web3forms.com/submit" method="POST" class="mt-8 space-y-4">
+          <input type="hidden" name="access_key" value={site.formKey} />
+          <input type="hidden" name="subject" value="New enquiry from stleonardsmobilerepairs.com.au" />
+          <input type="hidden" name="redirect" value={`${site.url}/thanks/`} />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+          <div><label for="name" class="mb-1 block font-medium">Name</label><input id="name" name="name" required autocomplete="name" class="field" /></div>
+          <div><label for="phone" class="mb-1 block font-medium">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" class="field" /></div>
+          <div><label for="device" class="mb-1 block font-medium">Device and model</label><input id="device" name="device" placeholder="For example, iPhone 14" class="field" /></div>
+          <div><label for="message" class="mb-1 block font-medium">What’s wrong?</label><textarea id="message" name="message" rows="5" required class="field"></textarea></div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+        {!site.formKey && <p class="mt-4 rounded bg-amber-100 p-3 text-sm text-amber-900">Developer note: set PUBLIC_WEB3FORMS_KEY so this form can send.</p>}
+      </div>
+      <div><Visit /></div>
+    </div>
+  </section>
+</Base>
