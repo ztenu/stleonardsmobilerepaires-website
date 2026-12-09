@@ -26,13 +26,13 @@ export const mapEmbedUrl = 'https://www.google.com/maps?q=-33.8235782,151.194962
 export const mapLinkUrl = 'https://maps.app.goo.gl/YXVXPA1JYXWs29wx7';
 
 export const hours = [
-  { day: 'Monday', open: '09:30', close: '18:00' },
-  { day: 'Tuesday', open: '09:30', close: '18:00' },
-  { day: 'Wednesday', open: '09:30', close: '18:00' },
-  { day: 'Thursday', open: '09:30', close: '18:00' },
-  { day: 'Friday', open: '09:30', close: '18:00' },
-  { day: 'Saturday', open: '09:30', close: '18:00' },
-  { day: 'Sunday', open: '10:00', close: '17:00' },
+  { day: 'Monday', open: '09:30', close: '17:30' },
+  { day: 'Tuesday', open: '09:30', close: '17:30' },
+  { day: 'Wednesday', open: '09:30', close: '17:30' },
+  { day: 'Thursday', open: '09:30', close: '17:30' },
+  { day: 'Friday', open: '09:30', close: '17:30' },
+  { day: 'Saturday', open: '09:30', close: '17:00' },
+  { day: 'Sunday', open: '10:00', close: '16:00' },
 ];
 
 export function fmtTime(t: string) {
