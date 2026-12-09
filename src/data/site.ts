@@ -8,7 +8,7 @@ export const site = {
     'Mobile phone, tablet, laptop and smart watch repairs at LG02/558 Pacific Hwy, St Leonards NSW 2065. Walk in or call 0493 594 288.',
   phone: '0493 594 288',
   phoneIntl: '+61493594288',
-  email: '', // TODO: add the store email; it is shown only when set
+  email: 'stleonardsmobilerepair2022@gmail.com',
   address: {
     street: 'LG02/558 Pacific Hwy',
     suburb: 'St Leonards',
